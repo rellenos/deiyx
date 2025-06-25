@@ -1,0 +1,10 @@
+<header class="container align-center">
+    <nav class="shadow">
+        <ul>
+            <li><a id="sobremi" href="index.php">INICI</a></li>
+            <li><a id="ejercicios" href="galeria.php">GALERIA</a></li>
+            <li><a id="ejercicios" href="arxiu.php">ARXIU</a></li>
+            <li><a id="contacto" href="sobremi.php">SOBRE MI</a></li>
+        </ul>
+    </nav>
+</header>
