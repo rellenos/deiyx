@@ -266,8 +266,8 @@ footer li:hover {
     transition: 0.2s;
 }
 
-.flexRow:first-of-type i {
-    width: 60px;
+.discord-block i {
+    width: 5rem;
     margin-left: 20px;
 }
 

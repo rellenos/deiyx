@@ -83,7 +83,7 @@
                         <div class="card-body">
                             <h5 class="card-title">VIAJES</h5>
                             <p class="card-text"></p>
-                            <a href="#" class="btn btn-primary">Ves a los viajes</a>
+                            <a href="viatges.php" class="btn btn-primary">Ves a los viajes</a>
                         </div>
                     </div>
                 </div>
