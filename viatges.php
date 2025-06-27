@@ -6,385 +6,251 @@
     <h1 class="blueTitle">/Viatges</h1>
     <main>
         <div class="container my-5">
-            <!-- Introductory Card -->
-            <div class="card mb-5">
-                <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viatges"/>
-                <div class="card-body">
-                    <p class="card-text">
-                        En la meva curta vida no he viatjat molt, i quasi tots els viatges els he fet dins de Catalunya.
-                        De vegades alguna escapada a la resta de l'estat i un parell d'ocasions a la frontera francesa. <br>
-                        Aquest és un mapa que em sembla divertit de fer. He marcat les rutes i llocs on he trepitjat a peu,
-                        cotxe o ferrocarril. Simula el "fog war" típic dels videojocs en el que el mapa està bloquejat excepte
-                        les zones on ja has passat.
-                    </p>
+          <!-- Introductory Card -->
+          <div class="card mb-5">
+              <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viatges"/>
+              <div class="card-body">
+                  <p class="card-text">
+                      En la meva curta vida no he viatjat molt, i quasi tots els viatges els he fet dins de Catalunya.
+                      De vegades alguna escapada a la resta de l'estat i un parell d'ocasions a la frontera francesa. <br>
+                      Aquest és un mapa que em sembla divertit de fer. He marcat les rutes i llocs on he trepitjat a peu,
+                      cotxe o ferrocarril. Simula el "fog war" típic dels videojocs en el que el mapa es va desbloquejant a mesura que hi avances.
+                  </p>
+              </div>
+          </div>        
+        </div>
+        <section>
+        <div class="container py-5">
+          <div class="main-timeline">
+            <div class="timeline-year">2024</div>
+            <div class="timeline left">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 6</h3>
+                  <p class="mb-0">...</p>
                 </div>
+              </div>
+            </div>
+            <div class="timeline right">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 5</h3>
+                  <p class="mb-0">...</p>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-year">2023</div>
+            <div class="timeline left">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 4</h3>
+                  <p class="mb-0">...</p>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-year">2022</div>
+            <div class="timeline right">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 3</h3>
+                  <p class="mb-0">...</p>
+                </div>
+              </div>
+            </div>
+            <div class="timeline left">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 2</h3>
+                  <p class="mb-0">...</p>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-year">2019</div>
+            <div class="timeline right">
+              <div class="card">
+                <div class="card-body p-4">
+                  <h3>Viaje 1</h3>
+                  <p class="mb-0">...</p>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-year">&lt;2019</div>
+            <div class="timeline-center">
+              <div class="card">
+                <div class="card-body p-4 text-center">
+                  <h3>Fin del recorrido</h3>
+                  <p class="mb-0">Aquí acaba el timeline de mis viajes... de momento.</p>
+                </div>
+              </div>
             </div>
 
-            
-  
-            <!-- The Timeline -->
-
-            <ul class="timeline">
-
-                <!-- Item 1 -->
-                <li>
-                    <div class="direction-r">
-                        <div class="flag-wrapper">
-                            <span class="flag">Freelancer</span>
-                            <span class="time-wrapper"><span class="time">2013 - present</span></span>
-                        </div>
-                        <div class="desc">My current employment. Way better than the position before!</div>
-                    </div>
-                </li>
-            
-                <!-- Item 2 -->
-                <li>
-                    <div class="direction-l">
-                        <div class="flag-wrapper">
-                            <span class="flag">Apple Inc.</span>
-                            <span class="time-wrapper"><span class="time">2011 - 2013</span></span>
-                        </div>
-                        <div class="desc">My first employer. All the stuff I've learned and projects I've been working on.</div>
-                    </div>
-                </li>
-
-                <!-- Item 3 -->
-                <li>
-                    <div class="direction-r">
-                        <div class="flag-wrapper">
-                            <span class="flag">Harvard University</span>
-                            <span class="time-wrapper"><span class="time">2008 - 2011</span></span>
-                        </div>
-                        <div class="desc">A description of all the lectures and courses I have taken and my final degree?</div>
-                    </div>
-                </li>
-            
-            </ul>
-
+          </div>
         </div>
+      </section>
     </main>
-
-    <!-- MDB styles/scripts (asegúrate de tener esto incluido en 'snippets/head') -->
-    <!-- Ejemplo:
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.0.0/mdb.min.css" rel="stylesheet"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.0.0/mdb.min.js"></script>
-    -->
-
-    <style>
-        .timeline {
-            position: relative;
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: #0d6efd;
-            left: 20px;
-            margin-left: -2px;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-left: 40px;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #0d6efd;
-            top: 0;
-            left: -36px;
-            z-index: 1;
-        }
-
-        .timeline-item .card {
-            margin-top: 0.5rem;
-        }
-    </style>
-
-    <style>
-        .timeline {
-  position: relative;
-  width: 660px;
-  margin: 0 auto;
-  margin-top: 20px;
-  padding: 1em 0;
-  list-style-type: none;
-}
-
-.timeline:before {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  content: ' ';
-  display: block;
-  width: 6px;
-  height: 100%;
-  margin-left: -3px;
-  background: rgb(80,80,80);
-  background: -moz-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(30,87,153,1)), color-stop(100%,rgba(125,185,232,1)));
-  background: -webkit-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
-  background: -o-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
-  background: -ms-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
-  background: linear-gradient(to bottom, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
-  
-  z-index: 5;
-}
-
-.timeline li {
-  padding: 1em 0;
-}
-
-.timeline li:after {
-  content: "";
-  display: block;
-  height: 0;
-  clear: both;
-  visibility: hidden;
-}
-
-.direction-l {
-  position: relative;
-  width: 300px;
-  float: left;
-  text-align: right;
-}
-
-.direction-r {
-  position: relative;
-  width: 300px;
-  float: right;
-}
-
-.flag-wrapper {
-  position: relative;
-  display: inline-block;
-  
-  text-align: center;
-}
-
-.flag {
-  position: relative;
-  display: inline;
-  background: rgb(248,248,248);
-  padding: 6px 10px;
-  border-radius: 5px;
-  
-  font-weight: 600;
-  text-align: left;
-}
-
-.direction-l .flag {
-  -webkit-box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-  -moz-box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-  box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-}
-
-.direction-r .flag {
-  -webkit-box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-  -moz-box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-  box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
-}
-
-.direction-l .flag:before,
-.direction-r .flag:before {
-  position: absolute;
-  top: 50%;
-  right: -40px;
-  content: ' ';
-  display: block;
-  width: 12px;
-  height: 12px;
-  margin-top: -10px;
-  background: #fff;
-  border-radius: 10px;
-  border: 4px solid rgb(255,80,80);
-  z-index: 10;
-}
-
-.direction-r .flag:before {
-  left: -40px;
-}
-
-.direction-l .flag:after {
-  content: "";
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  height: 0;
-  width: 0;
-  margin-top: -8px;
-  border: solid transparent;
-  border-left-color: rgb(248,248,248);
-  border-width: 8px;
-  pointer-events: none;
-}
-
-.direction-r .flag:after {
-  content: "";
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  height: 0;
-  width: 0;
-  margin-top: -8px;
-  border: solid transparent;
-  border-right-color: rgb(248,248,248);
-  border-width: 8px;
-  pointer-events: none;
-}
-
-.time-wrapper {
-  display: inline;
-  
-  line-height: 1em;
-  font-size: 0.66666em;
-  color: rgb(250,80,80);
-  vertical-align: middle;
-}
-
-.direction-l .time-wrapper {
-  float: left;
-}
-
-.direction-r .time-wrapper {
-  float: right;
-}
-
-.time {
-  display: inline-block;
-  padding: 4px 6px;
-  background: rgb(248,248,248);
-}
-
-.desc {
-  margin: 1em 0.75em 0 0;
-  
-  font-size: 0.77777em;
-  font-style: italic;
-  line-height: 1.5em;
-}
-
-.direction-r .desc {
-  margin: 1em 0 0 0.75em;
-}
-
-/* ================ Timeline Media Queries ================ */
-
-@media screen and (max-width: 660px) {
-
-.timeline {
- 	width: 100%;
-	padding: 4em 0 1em 0;
-}
-
-.timeline li {
-	padding: 2em 0;
-}
-
-.direction-l,
-.direction-r {
-	float: none;
-	width: 100%;
-
-	text-align: center;
-}
-
-.flag-wrapper {
-	text-align: center;
-}
-
-.flag {
-	background: rgb(255,255,255);
-	z-index: 15;
-}
-
-.direction-l .flag:before,
-.direction-r .flag:before {
-  position: absolute;
-  top: -30px;
-	left: 50%;
-	content: ' ';
-	display: block;
-	width: 12px;
-	height: 12px;
-	margin-left: -9px;
-	background: #fff;
-	border-radius: 10px;
-	border: 4px solid rgb(255,80,80);
-	z-index: 10;
-}
-
-.direction-l .flag:after,
-.direction-r .flag:after {
-	content: "";
-	position: absolute;
-	left: 50%;
-	top: -8px;
-	height: 0;
-	width: 0;
-	margin-left: -8px;
-	border: solid transparent;
-	border-bottom-color: rgb(255,255,255);
-	border-width: 8px;
-	pointer-events: none;
-}
-
-.time-wrapper {
-	display: block;
-	position: relative;
-	margin: 4px 0 0 0;
-	z-index: 14;
-}
-
-.direction-l .time-wrapper {
-	float: none;
-}
-
-.direction-r .time-wrapper {
-	float: none;
-}
-
-.desc {
-	position: relative;
-	margin: 1em 0 0 0;
-	padding: 1em;
-	background: rgb(245,245,245);
-	-webkit-box-shadow: 0 0 1px rgba(0,0,0,0.20);
-	-moz-box-shadow: 0 0 1px rgba(0,0,0,0.20);
-	box-shadow: 0 0 1px rgba(0,0,0,0.20);
-	
-  z-index: 15;
-}
-
-.direction-l .desc,
-.direction-r .desc {
-	position: relative;
-	margin: 1em 1em 0 1em;
-	padding: 1em;
-	
-  z-index: 15;
-}
-
-}
-
-@media screen and (min-width: 400px ?? max-width: 660px) {
-
-.direction-l .desc,
-.direction-r .desc {
-	margin: 1em 4em 0 4em;
-}
-
-}
-    </style>
 </body>
+
+<style>
+  /* The actual timeline (the vertical ruler) */
+  .main-timeline {
+    position: relative;
+  }
+
+  /* The actual timeline (the vertical ruler) */
+  .main-timeline::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    background-color: #939597;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+  }
+
+  /* Container around content */
+  .timeline {
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+  }
+
+  /* The circles on the timeline */
+  .timeline::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -13px;
+    background-color: #939597;
+    border: 5px solid #f5df4d;
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  /* Place the container to the left */
+  .left {
+    padding: 0px 40px 20px 0px;
+    left: 0;
+  }
+
+  /* Place the container to the right */
+  .right {
+    padding: 0px 0px 20px 40px;
+    left: 50%;
+  }
+
+  /* Add arrows to the left container (pointing right) */
+  .left::before {
+    content: " ";
+    position: absolute;
+    top: 18px;
+    z-index: 1;
+    right: 30px;
+    border: medium solid white;
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent white;
+  }
+
+  /* Add arrows to the right container (pointing left) */
+  .right::before {
+    content: " ";
+    position: absolute;
+    top: 18px;
+    z-index: 1;
+    left: 30px;
+    border: medium solid white;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent white transparent transparent;
+  }
+
+  /* Fix the circle for containers on the right side */
+  .right::after {
+    left: -12px;
+  }
+
+  .timeline-year {
+    align-content: center;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-weight: bold;
+    background: #f5df4d;
+    color: #000;
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    margin: 30px auto 100px;
+    z-index: 1;
+  }  
+
+  .timeline-center {
+    position: relative;
+    width: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 0 20px 0;
+    z-index: 2; /* ¡Asegura que está por encima de la línea! */
+  }
+
+  /* Media queries - Responsive timeline on screens less than 600px wide */
+  @media screen and (max-width: 600px) {
+    /* Place the timelime to the left */
+    .main-timeline::after {
+      left: 31px;
+    }
+
+    /* Full-width containers */
+    .timeline {
+      width: 100%;
+      padding-left: 70px;
+      padding-right: 25px;
+    }
+
+    /* Make sure that all arrows are pointing leftwards */
+    .timeline::before {
+      left: 60px;
+      border: medium solid white;
+      border-width: 10px 10px 10px 0;
+      border-color: transparent white transparent transparent;
+    }
+
+    .timeline-year {
+        left: 7px;         /* alinea la burbuja del año con la barra en móvil */
+        transform: none;    /* elimina el translate porque no hace falta en móvil */
+        margin-left: 0;     /* asegura que no se desplace hacia el centro */
+    }
+
+    /* Make sure all circles are at the same spot */
+    .left::after,
+    .right::after {
+      left: 18px;
+    }
+
+    .left::before {
+      right: auto;
+    }
+
+    /* Make all right containers behave like the left ones */
+    .right {
+      left: 0%;
+    }
+
+    .timeline-center {
+      width: 100%;
+      left: 0;
+      transform: none;
+    }
+
+    .timeline-center::after {
+      left: 31px;
+      transform: none;
+    }
+
+  }
+  
+</style>
 </html>
