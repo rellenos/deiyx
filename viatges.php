@@ -1,3 +1,33 @@
+<?php 
+session_start(); 
+include 'db.php';
+
+// Obtener los viajes
+$sql = "SELECT * FROM viajes ORDER BY year DESC, id DESC";
+$result = $conn->query($sql);
+
+// Agrupar los viajes por año
+$viajes_por_anio = [];
+while ($row = $result->fetch_assoc()) {
+    $viaje_id = $row['id'];
+    $year = $row['year'];
+
+    // Obtener imágenes
+    $sql_imgs = "SELECT image_url FROM viaje_imagenes WHERE viaje_id = $viaje_id";
+    $res_imgs = $conn->query($sql_imgs);
+
+    $imagenes = [];
+    while ($img = $res_imgs->fetch_assoc()) {
+        $imagenes[] = $img['image_url'];
+    }
+
+    $viajes_por_anio[$year][] = [
+        'title' => $row['title'],
+        'description' => $row['description'],
+        'images' => $imagenes
+    ];
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <?php include 'snippets/head' ?>
@@ -5,88 +35,62 @@
     <?php include 'snippets/header' ?>
     <h1 class="blueTitle">/Viatges</h1>
     <main>
-        <div class="container my-5">
-          <!-- Introductory Card -->
-          <div class="card mb-5">
-              <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viatges"/>
-              <div class="card-body">
-                  <p class="card-text">
-                      En la meva curta vida no he viatjat molt, i quasi tots els viatges els he fet dins de Catalunya.
-                      De vegades alguna escapada a la resta de l'estat i un parell d'ocasions a la frontera francesa. <br>
-                      Aquest és un mapa que em sembla divertit de fer. He marcat les rutes i llocs on he trepitjat a peu,
-                      cotxe o ferrocarril. Simula el "fog war" típic dels videojocs en el que el mapa es va desbloquejant a mesura que hi avances.
-                  </p>
-              </div>
-          </div>        
-        </div>
-        <section>
-        <div class="container py-5">
-          <div class="main-timeline">
-            <div class="timeline-year">2024</div>
-            <div class="timeline left">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 6</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline right">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 5</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-year">2023</div>
-            <div class="timeline left">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 4</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-year">2022</div>
-            <div class="timeline right">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 3</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline left">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 2</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-year">2019</div>
-            <div class="timeline right">
-              <div class="card">
-                <div class="card-body p-4">
-                  <h3>Viaje 1</h3>
-                  <p class="mb-0">...</p>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-year">&lt;2019</div>
-            <div class="timeline-center">
-              <div class="card">
-                <div class="card-body p-4 text-center">
-                  <h3>Fin del recorrido</h3>
-                  <p class="mb-0">Aquí acaba el timeline de mis viajes... de momento.</p>
-                </div>
-              </div>
-            </div>
+      <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="./index.php">Inici</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Arxiu</li>
+        </ol>
+      </nav>
 
+      <div class="container py-5">
+        <div class="main-timeline">
+          <div class="card mb-5 z-3">
+            <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viatges"/>
+            <div class="card-body">
+              <p class="card-text">
+                  En la meva curta vida no he viatjat molt, i quasi tots els viatges els he fet dins de Catalunya.
+                  De vegades alguna escapada a la resta de l'estat i un parell d'ocasions a la frontera francesa. <br>
+                  Aquest és un mapa que em sembla divertit de fer. He marcat les rutes i llocs on he trepitjat a peu,
+                  cotxe o ferrocarril. Simula el "fog war" típic dels videojocs en el que el mapa es va desbloquejant a mesura que hi avances.
+              </p>
+            </div>
+          </div> 
+          <?php
+          $lado = 'left';
+          foreach ($viajes_por_anio as $year => $viajes) {
+              echo "<div class='timeline-year'>{$year}</div>";
+              foreach ($viajes as $viaje) {
+                  echo "<div class='timeline {$lado}'>";
+                  echo "<div class='card'><div class='card-body p-4'>";
+                  echo "<h3 class='card-title mb-3'>" . htmlspecialchars($viaje['title']) . "</h3>";
+                  echo "<p class='card-text mb-4'>" . nl2br(htmlspecialchars($viaje['description'])) . "</p>";
+                  if (!empty($viaje['images'])) {
+                      echo "<div class='row'>";
+                      foreach ($viaje['images'] as $img) {
+                          echo "<div class='col-4 mb-2'>";
+                          echo "<img src='" . htmlspecialchars($img) . "' class='img-fluid rounded shadow-sm' alt='Imagen del viaje'>";
+                          echo "</div>";
+                      }
+                      echo "</div>";
+                  }
+                  echo "</div></div></div>";
+                  $lado = $lado === 'left' ? 'right' : 'left';
+              }
+          }
+          ?>
+          <?php $minYear = min(array_keys($viajes_por_anio)); ?>
+          <div class="timeline-year">&lt;<?= htmlspecialchars($minYear) ?></div>
+
+          <div class="timeline-center">
+            <div class="card">
+              <div class="card-body p-4 text-center">
+                <h3>Fin del recorrido</h3>
+                <p class="mb-0">Aquí acaba el timeline de mis viajes... de momento.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
     </main>
 </body>
 
@@ -183,7 +187,7 @@
     width: 3rem;
     height: 3rem;
     border-radius: 50%;
-    margin: 30px auto 100px;
+    margin: 30px auto 30px;
     z-index: 1;
   }  
 
@@ -253,4 +257,5 @@
   }
   
 </style>
+
 </html>
