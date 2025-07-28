@@ -4,7 +4,8 @@
         <a href="https://github.com/rellenos" target="_blank"><i class="fa-brands fa-github"></i></a>
     </div>
     <div class="footerBottom">
-        <div class="terms"><img id="iconFooter" src="images/favicon.png" alt="">
+        <div class="terms">
+            <!-- <img id="iconFooter" src="images/favicon.png" alt=""> -->
             <span>Developed by Deiyx</span>
             <span>-</span>
             <span>© 2024</span>
