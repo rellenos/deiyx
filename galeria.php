@@ -1,38 +1,196 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head>
-    <meta content="dark light" name="color-scheme">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria</title>
-    <link rel="shortcut icon" href="./img/favicon.png" type="image/x-icon">
+<?php include 'includes/head' ?>
+<style>
+  body {
+    background: #0d1a2d;
+    color: white;
+  }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+  /* === TABS DE GALERÍA === */
+  .gallery-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    position: relative;
+  }
 
-    <link rel="stylesheet" href="./css/styles.css">
-    <script src="./scripts/functions.js"></script>
-</head>
+  .gallery-tabs button {
+    position: relative;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.3s, transform 0.2s, color 0.3s;
+  }
+
+  .gallery-tabs button:hover {
+    color: var(--blue);
+  }
+
+  .gallery-tabs button.active {
+    color: #fff;
+  }
+
+  .gallery-tabs button.active:hover {
+    color: #fff;
+  }
+
+  /* Fondo flotante para el tab activo */
+  .gallery-tabs .active-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 50px;
+    background: var(--blue);
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  /* === GALERÍA === */
+  .gallery-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-carousel {
+    display: flex;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  .gallery-section {
+    min-width: 100%;
+    padding: 1rem;
+  }
+
+  /* === GRID DE IMÁGENES === */
+  .gallery-grid {
+    column-count: 3;
+    column-gap: 1rem;
+  }
+
+  .gallery-grid img {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    display: block;
+    break-inside: avoid;
+    transition: transform 0.3s ease;
+  }
+</style>
 
 <body>
-    <?php include 'snippets/header' ?>
-    <h1 class="blueTitle">/Galeria</h1>
-    <main>
-        <i class="fa-solid fa-person-digging" style="font-size: 5em;"></i>
-    </main>
-    <?php include 'snippets/footer' ?>
+<?php
+  $current_page = basename($_SERVER['PHP_SELF']);
+  include 'includes/header';
+?>
+
+<main>
+  <div class="container py-4">
+
+    <!-- Barra de categorías -->
+    <div class="gallery-tabs text-center mb-4">
+      <button data-target="mapes" class="active">Mapes</button>
+      <button data-target="ilustracions">Ilustracions</button>
+      <button data-target="renders">Renders</button>
+    </div>
+
+    <!-- Carrusel -->
+    <div class="gallery-wrapper">
+      <div class="gallery-carousel">
+
+        <section class="gallery-section" id="mapes">
+          <div class="gallery-grid">
+            <img src="images/mapes/mapa-metro.png" alt="Mapa 1">
+            <img src="images/mapes/barnatram.png" alt="Mapa 2">
+            <img src="images/mapes/metrobarna_pixelart.png" alt="Mapa 3">
+            <img src="images/mapes/rodalies.png" alt="Mapa 4">
+            <img src="images/mapes/rodaliesifuesebueno.png" alt="Mapa 5">
+            <img src="images/mapes/tramvalles.png" alt="Mapa 6">
+          </div>
+        </section>
+
+        <section class="gallery-section" id="ilustracions">
+          <div class="gallery-grid">
+            <img src="images/game1.jpg" alt="Captura 1">
+            <img src="images/game2.jpg" alt="Captura 2">
+            <img src="images/game3.jpg" alt="Captura 3">
+          </div>
+        </section>
+
+        <section class="gallery-section" id="renders">
+          <div class="gallery-grid">
+            <img src="images/photo1.jpg" alt="Foto 1">
+            <img src="images/photo2.jpg" alt="Foto 2">
+            <img src="images/photo3.jpg" alt="Foto 3">
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<?php include 'includes/footer' ?>
 </body>
-<script>includeHTML()</script>
+
+<script>
+  const carousel = document.querySelector('.gallery-carousel');
+  const tabs = document.querySelectorAll('.gallery-tabs button');
+  const tabsContainer = document.querySelector('.gallery-tabs');
+
+  // Crear la caja azul flotante
+  const activeBg = document.createElement('div');
+  activeBg.classList.add('active-bg');
+  tabsContainer.appendChild(activeBg);
+
+  // 🔹 Función genérica para mover la caja
+  function moveActiveBg(button) {
+    const rect = button.getBoundingClientRect();
+    const containerRect = tabsContainer.getBoundingClientRect();
+
+    activeBg.style.width = rect.width + 'px';
+    activeBg.style.transform = `translateX(${rect.left - containerRect.left}px)`;
+  }
+
+  // ✅ Colocar la caja en el primer botón SIN animación
+  const firstTab = document.querySelector('.gallery-tabs button.active');
+  moveActiveBg(firstTab);
+  activeBg.style.transition = 'none';
+
+  // 🔹 Después de un pequeño delay, activamos la transición
+  setTimeout(() => {
+    activeBg.style.transition = 'all 0.3s ease-in-out';
+  }, 50);
+
+  // ✅ Escuchar clicks y mover la caja + el carrusel
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      moveActiveBg(tab);
+
+      // 🔹 Mover el carrusel a la galería correspondiente
+      const target = document.getElementById(tab.dataset.target);
+      carousel.scrollTo({
+        left: target.offsetLeft,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // ✅ Reposicionar al redimensionar
+  window.addEventListener('resize', () => {
+    const activeTab = document.querySelector('.gallery-tabs button.active');
+    if (activeTab) moveActiveBg(activeTab);
+  });
+</script>
+
 </html>

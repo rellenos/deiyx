@@ -1,8 +1,7 @@
 <?php 
 session_start(); 
-include 'db.php'; // Aquí $conn es mysqli
+include 'db.php';
 
-// Obtener todas las secciones
 $sql = "SELECT id, name FROM sections ORDER BY name ASC";
 $result = $conn->query($sql);
 
@@ -13,20 +12,25 @@ if ($result) {
     }
 }
 ?>
+<style>
+    #addLinkForm {
+        opacity: 0;
+        transform: scaleY(0.95);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
 
-<?php include 'snippets/head' ?>
-<?php include 'snippets/header' ?>
-<h1 class="blueTitle">/Webs d'interès</h1>
+    #addLinkForm input::placeholder, #addLinkForm input, #addLinkForm select, #addLinkForm select option {
+        color: var(--font)
+    }
+</style>
+
+<?php include 'includes/head' ?>
+<?php
+    $current_page = basename($_SERVER['PHP_SELF']);
+    include 'includes/header';
+?>
 
 <main>
-    <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="index.php">Inici</a></li>
-            <li class="breadcrumb-item"><a href="arxiu.php">Arxiu</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Webs d'interès</li>
-        </ol>
-    </nav>
-
     <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true): ?>
         <div style="margin: 1rem 0;">
             <div id="showFormBtn" class="fixed-action-btn" data-mdb-button-init data-mdb-ripple-init>
@@ -67,7 +71,6 @@ if ($result) {
     <div>
         <section class="websSection">
         <?php
-            // Obtener links agrupados por sección (mysqli)
             $sql_links = "
                 SELECT l.name, l.url, s.name AS section_name
                 FROM links l
@@ -95,7 +98,7 @@ if ($result) {
     </div>
 </main>
 
-<?php include 'snippets/footer' ?>
+<?php include 'includes/footer' ?>
 
 <script>
     const btn = document.getElementById('showFormBtn');
@@ -147,15 +150,3 @@ if ($result) {
         });
     });
 </script>
-
-<style>
-#addLinkForm {
-    opacity: 0;
-    transform: scaleY(0.95);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-#addLinkForm input::placeholder, #addLinkForm input, #addLinkForm select, #addLinkForm select option {
-    color: var(--font)
-}
-</style>

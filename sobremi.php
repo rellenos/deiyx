@@ -1,24 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
-<?php include 'snippets/head' ?>
+<style>
+    .styleBox {
+
+    font-family: monospace;
+    }
+</style>
+<?php include 'includes/head' ?>
 <body>
-    <?php include 'snippets/header' ?>
-    <h1 class="blueTitle">/Sobre mi</h1>
+    <?php
+        $current_page = basename($_SERVER['PHP_SELF']);
+        include 'includes/header';
+    ?>
     <main>
         <section class="container align-center">
-            <h2 class="text-decoration-underline">Qui sóc</h2>
             <p>Hola!</p>
         </section>
         <section class="container align-center">
-            <!-- <h2 class="text-decoration-underline">Contacte</h2> -->
-            <!-- <h4>Mail</h4>
-            <div class="flexRow">
-                <div class="styleBox">-</div>
-                <i class="fa-solid fa-paper-plane"></i>
-                <i class="fa-solid fa-copy"></i>
-            </div> -->
             <div class="row">
-                <!-- Columna izquierda -->
                 <div class="col-md-6">
                     <h4>Instagram</h4>
                     <div class="flexRow mb-3">
@@ -33,7 +32,6 @@
                     </div>
                 </div>
 
-                <!-- Columna derecha -->
                 <div class="col-md-6">
                     <h4>GitHub</h4>
                     <div class="flexRow mb-3">
@@ -55,14 +53,7 @@
 
         </section>
     </main>
-    <?php include 'snippets/footer' ?>
+    <?php include 'includes/footer' ?>
 </body>
 <script>includeHTML()</script>    
 </html>
-
-<style>
-    .styleBox {
-
-  font-family: monospace;
-}
-</style>

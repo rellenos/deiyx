@@ -30,17 +30,162 @@ while ($row = $result->fetch_assoc()) {
 ?>
 <!DOCTYPE html>
 <html lang="es">
-<?php include 'snippets/head' ?>
+<?php include 'includes/head' ?>
+<style>
+  .main-timeline {
+    position: relative;
+  }
+
+  .main-timeline::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    background-color: #939597;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+  }
+
+  .timeline {
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+  }
+
+  .timeline::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -13px;
+    background-color: #939597;
+    border: 5px solid #f5df4d;
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .left {
+    padding: 0px 40px 20px 0px;
+    left: 0;
+  }
+
+  .right {
+    padding: 0px 0px 20px 40px;
+    left: 50%;
+  }
+
+  .left::before {
+    content: " ";
+    position: absolute;
+    top: 18px;
+    z-index: 1;
+    right: 30px;
+    border: medium solid white;
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent white;
+  }
+
+  .right::before {
+    content: " ";
+    position: absolute;
+    top: 18px;
+    z-index: 1;
+    left: 30px;
+    border: medium solid white;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent white transparent transparent;
+  }
+
+  .right::after {
+    left: -12px;
+  }
+
+  .timeline-year {
+    align-content: center;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-weight: bold;
+    background: #f5df4d;
+    color: #000;
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    margin: 30px auto 30px;
+    z-index: 1;
+  }  
+
+  .timeline-center {
+    position: relative;
+    width: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 0 20px 0;
+    z-index: 2;
+  }
+
+  @media screen and (max-width: 600px) {
+    .main-timeline::after {
+      left: 31px;
+    }
+
+    /* Full-width containers */
+    .timeline {
+      width: 100%;
+      padding-left: 70px;
+      padding-right: 25px;
+    }
+
+    .timeline::before {
+      left: 60px;
+      border: medium solid white;
+      border-width: 10px 10px 10px 0;
+      border-color: transparent white transparent transparent;
+    }
+
+    .timeline-year {
+        left: 7px;  
+        transform: none;
+        margin-left: 0;
+    }
+
+    .left::after,
+    .right::after {
+      left: 18px;
+    }
+
+    .left::before {
+      right: auto;
+    }
+
+    .right {
+      left: 0%;
+    }
+
+    .timeline-center {
+      width: 100%;
+      left: 0;
+      transform: none;
+    }
+
+    .timeline-center::after {
+      left: 31px;
+      transform: none;
+    }
+
+  }
+  
+</style>
 <body>
-    <?php include 'snippets/header' ?>
-    <h1 class="blueTitle">/Viatges</h1>
+    <?php
+        $current_page = basename($_SERVER['PHP_SELF']);
+        include 'includes/header';
+    ?>
     <main>
-      <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="./index.php">Inici</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Arxiu</li>
-        </ol>
-      </nav>
 
       <div class="container py-5">
         <div class="main-timeline">
@@ -93,169 +238,5 @@ while ($row = $result->fetch_assoc()) {
       </div>
     </main>
 </body>
-
-<style>
-  /* The actual timeline (the vertical ruler) */
-  .main-timeline {
-    position: relative;
-  }
-
-  /* The actual timeline (the vertical ruler) */
-  .main-timeline::after {
-    content: "";
-    position: absolute;
-    width: 6px;
-    background-color: #939597;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -3px;
-  }
-
-  /* Container around content */
-  .timeline {
-    position: relative;
-    background-color: inherit;
-    width: 50%;
-  }
-
-  /* The circles on the timeline */
-  .timeline::after {
-    content: "";
-    position: absolute;
-    width: 25px;
-    height: 25px;
-    right: -13px;
-    background-color: #939597;
-    border: 5px solid #f5df4d;
-    top: 15px;
-    border-radius: 50%;
-    z-index: 1;
-  }
-
-  /* Place the container to the left */
-  .left {
-    padding: 0px 40px 20px 0px;
-    left: 0;
-  }
-
-  /* Place the container to the right */
-  .right {
-    padding: 0px 0px 20px 40px;
-    left: 50%;
-  }
-
-  /* Add arrows to the left container (pointing right) */
-  .left::before {
-    content: " ";
-    position: absolute;
-    top: 18px;
-    z-index: 1;
-    right: 30px;
-    border: medium solid white;
-    border-width: 10px 0 10px 10px;
-    border-color: transparent transparent transparent white;
-  }
-
-  /* Add arrows to the right container (pointing left) */
-  .right::before {
-    content: " ";
-    position: absolute;
-    top: 18px;
-    z-index: 1;
-    left: 30px;
-    border: medium solid white;
-    border-width: 10px 10px 10px 0;
-    border-color: transparent white transparent transparent;
-  }
-
-  /* Fix the circle for containers on the right side */
-  .right::after {
-    left: -12px;
-  }
-
-  .timeline-year {
-    align-content: center;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    font-weight: bold;
-    background: #f5df4d;
-    color: #000;
-    display: inline-block;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    margin: 30px auto 30px;
-    z-index: 1;
-  }  
-
-  .timeline-center {
-    position: relative;
-    width: 50%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0 0 20px 0;
-    z-index: 2; /* ¡Asegura que está por encima de la línea! */
-  }
-
-  /* Media queries - Responsive timeline on screens less than 600px wide */
-  @media screen and (max-width: 600px) {
-    /* Place the timelime to the left */
-    .main-timeline::after {
-      left: 31px;
-    }
-
-    /* Full-width containers */
-    .timeline {
-      width: 100%;
-      padding-left: 70px;
-      padding-right: 25px;
-    }
-
-    /* Make sure that all arrows are pointing leftwards */
-    .timeline::before {
-      left: 60px;
-      border: medium solid white;
-      border-width: 10px 10px 10px 0;
-      border-color: transparent white transparent transparent;
-    }
-
-    .timeline-year {
-        left: 7px;         /* alinea la burbuja del año con la barra en móvil */
-        transform: none;    /* elimina el translate porque no hace falta en móvil */
-        margin-left: 0;     /* asegura que no se desplace hacia el centro */
-    }
-
-    /* Make sure all circles are at the same spot */
-    .left::after,
-    .right::after {
-      left: 18px;
-    }
-
-    .left::before {
-      right: auto;
-    }
-
-    /* Make all right containers behave like the left ones */
-    .right {
-      left: 0%;
-    }
-
-    .timeline-center {
-      width: 100%;
-      left: 0;
-      transform: none;
-    }
-
-    .timeline-center::after {
-      left: 31px;
-      transform: none;
-    }
-
-  }
-  
-</style>
 
 </html>

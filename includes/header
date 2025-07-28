@@ -1,0 +1,12 @@
+<header class="container align-center">
+    <nav class="shadow">
+        <ul>
+            <li><a href="index.php" class="<?= ($current_page == 'index.php') ? 'active' : '' ?>">INICI</a></li>
+            <li><a href="galeria.php" class="<?= ($current_page == 'galeria.php') ? 'active' : '' ?>">GALERIA</a></li>
+            <li><a href="viatges.php" class="<?= ($current_page == 'viatges.php') ? 'active' : '' ?>">VIATGES</a> </li>
+            <li><a href="webs.php" class="<?= ($current_page == 'webs.php') ? 'active' : '' ?>">WEBOTECA</a> </li>
+            <li><a href="arxiu.php" class="<?= ($current_page == 'arxiu.php') ? 'active' : '' ?>">ARXIU</a></li>
+            <li><a href="sobremi.php" class="<?= ($current_page == 'sobremi.php') ? 'active' : '' ?>">SOBRE MI</a></li>
+        </ul>
+    </nav>
+</header>
