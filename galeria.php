@@ -65,8 +65,12 @@
   }
 
   .gallery-section {
-    min-width: 100%;
+    display: none;
     padding: 1rem;
+  }
+
+  .gallery-section.active {
+    display: block;
   }
 
   /* === GRID DE IMÁGENES === */
@@ -154,13 +158,14 @@
       <button data-target="mapes" class="active">Mapes</button>
       <button data-target="dibuixos">Dibuixos</button>
       <button data-target="renders">Renders</button>
+      <button data-target="seat">SEAT 75</button>
     </div>
 
     <!-- Carrusel -->
     <div class="gallery-wrapper">
       <div class="gallery-carousel">
 
-        <section class="gallery-section" id="mapes">
+        <section class="gallery-section active" id="mapes">
           <div class="gallery-grid">
             <img src="images/mapes/mapa-metro.png" data-caption="Plànol de la xarxa de metro i tram de Barcelona, inspirat en el plànol del Metro de Santiago de Chile" alt="Mapa 1">
             <img src="images/mapes/rodaliesifuesebueno.png" data-caption="Una broma sobre l'R4 de Rodalies o la linia passa exactament als llocs que mes m'interessen anar" alt="Mapa 2">
@@ -168,7 +173,7 @@
             <img src="images/mapes/metrobarna_pixelart.png" data-caption="Plànol del metro de Barcelona al estil de pixel art" alt="Mapa 4">
             <img src="images/mapes/metrobarna_pixelart_2030.png" data-caption="Plànol del metro de Barcelona al estil de pixel art versió 2030" alt="Mapa 5">
             <img src="images/mapes/rodalies.png" data-caption="Plànol fictici sobre tota la xarxa de Rodalies, Regional y Alta Velocitat de Catalunya" alt="Mapa 6">
-            <img src="images/mapes/tramvalles.png" data-caption="Plànol fictici sobre un hipotètic 'TramVallès' unint les ciutats del, de moment, Vallès Occidental" alt="Mapa 7">
+            <img src="images/mapes/tramvalles.png" data-caption="Plànol fictici sobre un hipotètic &quot;TramVallès&quot; unint, de moment, les ciutats del Vallès Occidental" alt="Mapa 7">
             <img src="images/mapes/nuevorodalies.png" data-caption="" alt="Mapa 6">
           </div>
         </section>
@@ -176,19 +181,35 @@
         <section class="gallery-section" id="dibuixos">
           <div class="gallery-grid">
             <img src="images/dibuixos/catalunyasobrerails.png" alt="Captura 1">
-            <img src="images/dibuixos/cumplebeck2024-4k.png" alt="Captura 2">
+            <img src="images/dibuixos/cumplebeck2024-4k.png" data-caption="Dibuix per al meu amic Beck" alt="Captura 2">
+            <img src="images/dibuixos/valorantgameboy2k.png" alt="Captura 2">
+            <img src="images/dibuixos/valorantgameboycloseup.png" alt="Captura 2">
+            <img src="images/dibuixos/gelatolacruscapixelart4k.png" alt="Captura 2">
+            <img src="images/dibuixos/omencaramelldansen.gif" alt="Captura 2">
+            <img src="images/dibuixos/chambercuaso.png" alt="Captura 2">
             <img src="images/dibuixos/dwarftamagotchi.png" alt="Captura 3">
             <img src="images/dibuixos/dwarftamagotchizoom.png" alt="Captura 4">
-            <img src="images/dibuixos/homerlavadora.png" alt="Captura 5">
+            <img src="images/dibuixos/homerlavadora.png" data-caption="Fan art de Homer Simpson a l'episodi T12E15 &quot;I'm a washing machine, do what I say. heh heh heh&quot;" alt="Captura 5">
+
+
             <img src="images/dibuixos/cactusstudy.jpg" alt="Captura 6">
             <img src="images/dibuixos/meowdy.png" alt="Captura 7">
             <img src="images/dibuixos/necodei.jpg" alt="Captura 8">
             <img src="images/dibuixos/rei.jpg" alt="Captura 9">
             <img src="images/dibuixos/snale.jpg" alt="Captura 10">
+            <img src="images/dibuixos/pachimaru.jpg" alt="Captura 10">
           </div>
         </section>
 
         <section class="gallery-section" id="renders">
+          <div class="gallery-grid">
+            <img src="images/photo1.jpg" alt="Foto 1">
+            <img src="images/photo2.jpg" alt="Foto 2">
+            <img src="images/photo3.jpg" alt="Foto 3">
+          </div>
+        </section>
+
+        <section class="gallery-section" id="seat">
           <div class="gallery-grid">
             <img src="images/photo1.jpg" alt="Foto 1">
             <img src="images/photo2.jpg" alt="Foto 2">
@@ -215,8 +236,8 @@
 </body>
 
 <script>
-  const carousel = document.querySelector('.gallery-carousel');
   const tabs = document.querySelectorAll('.gallery-tabs button');
+  const sections = document.querySelectorAll('.gallery-section');
   const tabsContainer = document.querySelector('.gallery-tabs');
 
   // Crear la caja azul flotante
@@ -248,14 +269,16 @@
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      moveActiveBg(tab);
 
-      // 🔹 Mover el carrusel a la galería correspondiente
-      const target = document.getElementById(tab.dataset.target);
-      carousel.scrollTo({
-        left: target.offsetLeft,
-        behavior: 'smooth'
+      // Activar la sección correspondiente
+      const targetId = tab.dataset.target;
+      sections.forEach(section => {
+        section.classList.remove('active');
+        if (section.id === targetId) section.classList.add('active');
       });
+
+      // Reposicionar caja activa
+      moveActiveBg(tab);
     });
   });
 

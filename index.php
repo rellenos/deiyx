@@ -28,5 +28,4 @@
     </main>
     <?php include 'includes/footer' ?>
 </body>
-<script>includeHTML()</script>
 </html>
