@@ -1,152 +1,180 @@
-<?php 
-session_start(); 
-include 'db.php';
-
-$sql = "SELECT id, name FROM sections ORDER BY name ASC";
-$result = $conn->query($sql);
-
-$sections = [];
-if ($result) {
-    while ($row = $result->fetch_assoc()) {
-        $sections[] = $row;
-    }
-}
-?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <?php include 'includes/head'; ?>
 <style>
-    #addLinkForm {
-        opacity: 0;
-        transform: scaleY(0.95);
-        transition: opacity 0.3s ease, transform 0.3s ease;
+    .weboteca-columns {
+        width: 80%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        align-items: flex-start; /* 🔹 Esto evita que se estiren */
     }
 
-    #addLinkForm input::placeholder, #addLinkForm input, #addLinkForm select, #addLinkForm select option {
-        color: var(--font)
+
+    .weboteca-columns .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
     }
+
+    @media (max-width: 992px) {
+        .weboteca-columns {
+            flex-direction: column;
+        }
+    }
+
+    .weboteca-accordion {
+        background-color: var(--bg);
+        border-radius: 10px;
+        box-shadow: 0 0 3px 0 var(--blue);
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .weboteca-accordion summary {
+        cursor: pointer;
+        /* padding: 1rem; */
+        font-weight: bold;
+        font-size: 1.1rem;
+        color: var(--font);
+        transition: background-color 0.3s;
+        list-style: none;
+    }
+
+    .weboteca-accordion[open] summary {
+        background-color: rgba(4, 192, 254, 0.2);
+    }
+
+    .weboteca-accordion summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .weboteca-accordion ul {
+        padding: 0.5rem 1.5rem 1rem 1.5rem;
+    }
+
+    .weboteca-accordion li {
+        margin: 0.3rem 0;
+    }
+
+    .weboteca-accordion a {
+        color: var(--font);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .weboteca-accordion a:hover {
+        color: var(--blue);
+    }
+
+    .weboteca-columns {
+        width: 80% !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 2rem !important;
+    }
+
+    .weboteca-columns .column {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+    }
+
+    .weboteca-columns section {
+        width: auto !important;
+        flex-direction: unset !important;
+        align-items: unset !important;
+    }
+
+    .weboteca-columns details {
+        margin: 0 !important;
+    }
+
 </style>
 
-<?php include 'includes/head' ?>
-<?php
-    $current_page = basename($_SERVER['PHP_SELF']);
-    include 'includes/header';
-?>
+</head>
+<body>
+    <?php
+        $current_page = basename($_SERVER['PHP_SELF']);
+        include 'includes/header';
+    ?>
 
-<main>
-    <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true): ?>
-        <div style="margin: 1rem 0;">
-            <div id="showFormBtn" class="fixed-action-btn" data-mdb-button-init data-mdb-ripple-init>
-                <a class="btn btn-floating text-white btn-lg" data-mdb-button-init data-mdb-ripple-init style="background-color: var(--blue);">
-                    <i class="fas fa-plus fa-2x" style="color: #000"></i>
-                </a>
+    <main>
+        <section class="weboteca-columns">
+            <!-- 📌 COLUMNA IZQUIERDA -->
+            <div class="column">
+                <!-- Ferrocarrils i transport -->
+                <details class="weboteca-accordion">
+                    <summary>🚆 Ferrocarrils i transport</summary>
+                    <ul>
+                        <li><a href="https://www.trenscat.cat/" target="_blank">Trenscat</a></li>
+                        <li><a href="https://albertguillaumes.cat/intervals/" target="_blank">Intervalos de metro</a></li>
+                        <li><a href="https://barcelona-metro.netlify.app" target="_blank">Juego de estaciones de Metro de Barcelona</a></li>
+                        <li><a href="http://estacions.albertguillaumes.cat" target="_blank">Estaciones en 3D</a></li>
+                        <li><a href="https://cartometro.com" target="_blank">Mapas ferroviarios</a></li>
+                        <li><a href="https://www.chronotrains.com/es" target="_blank">¿Hasta dónde puedes viajar en tren en Europa?</a></li>
+                        <li><a href="https://www.femvalles.cat" target="_blank">Femvalles</a></li>
+                        <li><a href="https://cosacostra.com" target="_blank">Tienda de cojines de trenes</a></li>
+                        <li><a href="https://es.electrotren.com" target="_blank">Electrotren</a></li>
+                        <li><a href="https://transportpublic.org/" target="_blank">Promoció del Transport Públic</a></li>
+                        <li><a href="https://www.flickr.com/people/157697012@N05/" target="_blank">Trenes de LEGO (Imanol)</a></li>
+                        <li><a href="https://ferroviaria.cat/" target="_blank">Ferroviària</a></li>
+                        <li><a href="https://museutransport.cat/" target="_blank">Museu del Transport de Barcelona</a></li>
+                        <li><a href="https://www.transport.cat/" target="_blank">Fòrum del Transport Català</a></li>
+                        <li><a href="https://www.trenvista.net/" target="_blank">Trenvista</a></li>
+                        <li><a href="https://lunamoreno.itch.io/rodalies" target="_blank">Día gens extraordinari</a></li>
+                    </ul>
+                </details>
+
+                <!-- Mapes -->
+                <details class="weboteca-accordion">
+                    <summary>🗺️ Mapes</summary>
+                    <ul>
+                        <li><a href="https://www.google.com/maps/d/u/0/viewer?mid=1TD0xlObQe3tfNNn2-dN3dTDW9_w2CAM&ll=39.87541133027746%2C7.33951989552191&z=3" target="_blank">Mapa de castillos</a></li>
+                        <li><a href="https://cartotecadigital.icgc.cat/digital/collection/minutes/id/951/" target="_blank">Mapa antiguo de Barberà</a></li>
+                        <li><a href="https://bdvcastell.wordpress.com/" target="_blank">Castell BDV</a></li>
+                        <li><a href="https://visors.icgc.cat/ulldeltemps/#12/41.39021/2.15401" target="_blank">Visor histórico ICGC</a></li>
+                        <li><a href="https://fitzlab.shinyapps.io/cityapp/" target="_blank">Así será el clima de tu ciudad en el futuro</a></li>
+                    </ul>
+                </details>
             </div>
-        </div>
 
-        <div id="messageBox" style="margin: 1rem 0;"></div>
+            <!-- 📌 COLUMNA DERECHA -->
+            <div class="column">
+                <!-- Oci i cultura -->
+                <details class="weboteca-accordion">
+                    <summary>🎬 Oci i cultura</summary>
+                    <ul>
+                        <li><a href="https://letterboxd.com/conchiclator/list/movies-that-sound-like-fortnite-locations/" target="_blank">Películas que suenan a sitios de Fortnite</a></li>
+                        <li><a href="https://letterboxd.com/teenagebabyrage/list/that-one-scene-in-lazy-town/" target="_blank">Películas que parecen esa escena de Lazy Town</a></li>
+                        <li><a href="https://letterboxd.com/_replicant_/list/meteoritos/" target="_blank">Películas de meteoritos</a></li>
+                        <li><a href="https://falconbricks.com/" target="_blank">Noticias de LEGO</a></li>
+                    </ul>
+                </details>
 
-        <form id="addLinkForm" class="p-4 styleBox" style="display: none; max-width: 500px; margin-bottom: 2rem;">
-            <div class="mb-3">
-                <label for="name" class="form-label">Nombre del enlace</label>
-                <input type="text" id="name" name="name" class="form-control bg-dark" placeholder="Introduce el nombre" required>
+                <!-- Eines -->
+                <details class="weboteca-accordion">
+                    <summary>🛠️ Eines</summary>
+                    <ul>
+                        <li><a href="https://archive.is/" target="_blank">Leer artículos sin suscribirse</a></li>
+                        <li><a href="https://web.archive.org/" target="_blank">Wayback Machine</a></li>
+                        <li><a href="https://eternalboxmirror.xyz/jukebox_index.html" target="_blank">Eternal Jukebox (Obsoleto pero funcional)</a></li>
+                        <li><a href="https://www.tomforth.co.uk/circlepopulations/" target="_blank">Población en un círculo</a></li>
+                        <li><a href="https://anvaka.github.io/city-roads/?" target="_blank">City Roads</a></li>
+                        <li><a href="https://azgaar.github.io/Fantasy-Map-Generator/" target="_blank">Generador de mapas fantásticos</a></li>
+                        <li><a href="https://app.monopro.org/pixel/" target="_blank">Pixelador</a></li>
+                        <li><a href="https://saferlayer.com/" target="_blank">SaferLayer</a></li>
+                    </ul>
+                </details>
             </div>
-
-            <div class="mb-3">
-                <label for="url" class="form-label">URL</label>
-                <input type="url" id="url" name="url" class="form-control bg-dark" placeholder="https://..." required>
-            </div>
-            <div class="mb-3">
-                <label for="section_id" class="form-label">Sección</label>
-                <select id="section_id" name="section_id" class="form-select bg-dark" required>
-                    <option value="" disabled selected>Elige una sección</option>
-                    <?php foreach ($sections as $section): ?>
-                        <option value="<?= $section['id'] ?>"><?= htmlspecialchars($section['name']) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Guardar</button>
-        </form>
-
-
-    <?php endif; ?>
-
-    <div>
-        <section class="websSection">
-        <?php
-            $sql_links = "
-                SELECT l.name, l.url, s.name AS section_name
-                FROM links l
-                JOIN sections s ON l.section_id = s.id
-                ORDER BY s.name, l.name
-            ";
-            $res_links = $conn->query($sql_links);
-
-            $currentSection = '';
-            if ($res_links) {
-                while ($link = $res_links->fetch_assoc()) {
-                    if ($link['section_name'] !== $currentSection) {
-                        if ($currentSection !== '') echo '</ul>';
-                        $currentSection = $link['section_name'];
-                        echo "<h2>" . htmlspecialchars($currentSection) . "</h2>";
-                        echo '<ul class="webLinks">';
-                    }
-                    echo '<li><a href="' . htmlspecialchars($link['url']) . '" target="_blank">'
-                        . htmlspecialchars($link['name']) . '</a></li>';
-                }
-                if ($currentSection !== '') echo '</ul>';
-            }
-        ?>
         </section>
-    </div>
-</main>
+    </main>
 
-<?php include 'includes/footer' ?>
-
-<script>
-    const btn = document.getElementById('showFormBtn');
-    const form = document.getElementById('addLinkForm');
-
-    btn.addEventListener('click', () => {
-        if (form.style.display === 'none' || form.style.display === '') {
-            form.style.display = 'block';
-
-            requestAnimationFrame(() => {
-                form.style.opacity = '1';
-                form.style.transform = 'scaleY(1)';
-            });
-        } else {
-            form.style.opacity = '0';
-            form.style.transform = 'scaleY(0.95)';
-
-            form.addEventListener('transitionend', function hide() {
-                form.style.display = 'none';
-                form.removeEventListener('transitionend', hide);
-            });
-        }
-    });
-
-    document.getElementById('addLinkForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const form = e.target;
-        const formData = new FormData(form);
-        const messageBox = document.getElementById('messageBox');
-
-        fetch('/admin/add_link.php', {
-            method: 'POST',
-            body: formData
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                messageBox.innerHTML = `<p style="color:green;">✔ Enlace añadido correctamente</p>`;
-                form.reset();
-                // Podrías aquí actualizar dinámicamente la lista si quieres
-            } else {
-                messageBox.innerHTML = `<p style="color:red;">⚠ Error: ${data.error}</p>`;
-            }
-        })
-        .catch(err => {
-            console.error(err);
-            messageBox.innerHTML = `<p style="color:red;">⚠ Error al enviar el formulario.</p>`;
-        });
-    });
-</script>
+    <?php include 'includes/footer'; ?>
+</body>
+</html>

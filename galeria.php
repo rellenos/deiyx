@@ -159,6 +159,8 @@
       <button data-target="dibuixos">Dibuixos</button>
       <button data-target="renders">Renders</button>
       <button data-target="seat">SEAT 75</button>
+      <button data-target="seat">Edificis</button>
+      <button data-target="seat">Trens</button>
     </div>
 
     <!-- Carrusel -->
@@ -168,13 +170,14 @@
         <section class="gallery-section active" id="mapes">
           <div class="gallery-grid">
             <img src="images/mapes/mapa-metro.png" data-caption="Plànol de la xarxa de metro i tram de Barcelona, inspirat en el plànol del Metro de Santiago de Chile" alt="Mapa 1">
-            <img src="images/mapes/rodaliesifuesebueno.png" data-caption="Una broma sobre l'R4 de Rodalies o la linia passa exactament als llocs que mes m'interessen anar" alt="Mapa 2">
+            <img src="images/mapes/rodaliesifuesebueno.png" data-caption="Una broma sobre l'R4 de Rodalies on la linia passa exactament als llocs que mes m'interessen anar" alt="Mapa 2">
             <img src="images/mapes/barnatram.png" data-caption="Plànol fictici sobre una xarxa de Tram entre les principals ciutats de l'àrea metropolitana" alt="Mapa 3">
             <img src="images/mapes/metrobarna_pixelart.png" data-caption="Plànol del metro de Barcelona al estil de pixel art" alt="Mapa 4">
             <img src="images/mapes/metrobarna_pixelart_2030.png" data-caption="Plànol del metro de Barcelona al estil de pixel art versió 2030" alt="Mapa 5">
-            <img src="images/mapes/rodalies.png" data-caption="Plànol fictici sobre tota la xarxa de Rodalies, Regional y Alta Velocitat de Catalunya" alt="Mapa 6">
+            <img src="images/mapes/rodalies.png" data-caption="Plànol fictici sobre tota la xarxa de Rodalies, Regionals y Alta Velocitat de Catalunya" alt="Mapa 6">
             <img src="images/mapes/tramvalles.png" data-caption="Plànol fictici sobre un hipotètic &quot;TramVallès&quot; unint, de moment, les ciutats del Vallès Occidental" alt="Mapa 7">
-            <img src="images/mapes/nuevorodalies.png" data-caption="" alt="Mapa 6">
+            <img src="images/mapes/metrovalles_plano.png" data-caption="Variant d'un hipotètic sistema de metro circular al estil del &quot;Metrosur&quot; de Madrid que uneix les principals ciutats del Vallès" alt="Mapa 8">
+            <img src="images/mapes/nuevorodalies.png" data-caption="" alt="Mapa 9">
           </div>
         </section>
 
@@ -210,6 +213,22 @@
         </section>
 
         <section class="gallery-section" id="seat">
+          <div class="gallery-grid">
+            <img src="images/photo1.jpg" alt="Foto 1">
+            <img src="images/photo2.jpg" alt="Foto 2">
+            <img src="images/photo3.jpg" alt="Foto 3">
+          </div>
+        </section>
+
+        <section class="gallery-section" id="edificis">
+          <div class="gallery-grid">
+            <img src="images/photo1.jpg" alt="Foto 1">
+            <img src="images/photo2.jpg" alt="Foto 2">
+            <img src="images/photo3.jpg" alt="Foto 3">
+          </div>
+        </section>
+
+        <section class="gallery-section" id="trens">
           <div class="gallery-grid">
             <img src="images/photo1.jpg" alt="Foto 1">
             <img src="images/photo2.jpg" alt="Foto 2">
@@ -289,37 +308,35 @@
   });
 </script>
 <script>
-const viewer = document.getElementById("imageViewer");
-const viewerImg = document.getElementById("viewerImg");
-const viewerCaption = document.getElementById("viewerCaption");
-const closeViewer = document.getElementById("closeViewer");
+  const viewer = document.getElementById("imageViewer");
+  const viewerImg = document.getElementById("viewerImg");
+  const viewerCaption = document.getElementById("viewerCaption");
+  const closeViewer = document.getElementById("closeViewer");
 
-// Abrir visor con imagen y texto
-document.querySelectorAll(".gallery-grid img").forEach(img => {
-  img.addEventListener("click", () => {
-    viewerImg.src = img.src;
-    viewerCaption.textContent = img.dataset.caption || img.alt;
-    viewer.style.display = "flex";
+  // Abrir visor con imagen y texto
+  document.querySelectorAll(".gallery-grid img").forEach(img => {
+    img.addEventListener("click", () => {
+      viewerImg.src = img.src;
+      viewerCaption.textContent = img.dataset.caption || img.alt;
+      viewer.style.display = "flex";
+    });
   });
-});
 
-// Cerrar con botón
-closeViewer.addEventListener("click", () => {
-  viewer.style.display = "none";
-});
-
-// Cerrar clic fuera
-viewer.addEventListener("click", (e) => {
-  if (e.target === viewer) viewer.style.display = "none";
-});
-
-// Cerrar con tecla Esc
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && viewer.style.display === "flex") {
+  // Cerrar con botón
+  closeViewer.addEventListener("click", () => {
     viewer.style.display = "none";
-  }
-});
+  });
+
+  // Cerrar clic fuera
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer) viewer.style.display = "none";
+  });
+
+  // Cerrar con tecla Esc
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && viewer.style.display === "flex") {
+      viewer.style.display = "none";
+    }
+  });
 </script>
-
-
 </html>
