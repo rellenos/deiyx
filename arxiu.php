@@ -9,37 +9,9 @@
         include 'includes/header';
     ?>
 
-    <!-- <h1 class="blueTitle">/Arxiu</h1> -->
-
     <main>
-        <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="./index.php">Inici</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Arxiu</li>
-            </ol>
-        </nav>
         <div class="container">
             <div class="row">
-                <!-- <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="card mb-3">
-                        <img src="./images/512px-doc-logo.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">DIBUIXOS</h5>
-                            <p class="card-text"></p>
-                            <a href="#" class="btn btn-primary">Anar als dibuixos</a>
-                        </div>
-                    </div>
-                </div> -->
-                <!-- <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="card mb-3">
-                        <img src="./images/512px-doc-logo.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">GELATS</h5>
-                            <p class="card-text"></p>
-                            <a href="#" class="btn btn-primary">Anar als gelats</a>
-                        </div>
-                    </div>
-                </div> -->
                 <div class="col-lg-4 col-md-6 col-sm-12">
                     <div class="card mb-3">
                         <img src="./images/512px-doc-logo.png" class="card-img-top" alt="...">
@@ -60,16 +32,26 @@
                         </div>
                     </div>
                 </div>
-                <!-- <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="col-lg-4 col-md-6 col-sm-12">
                     <div class="card mb-3">
                         <img src="./images/512px-doc-logo.png" class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h5 class="card-title">RENDERS</h5>
+                            <h5 class="card-title">COTXES QUE M'AGRADEN</h5>
                             <p class="card-text"></p>
-                            <a href="#" class="btn btn-primary">Anar als renders</a>
+                            <a href="#" class="btn btn-primary">Anar als cotxes</a>
                         </div>
                     </div>
-                </div> -->
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card mb-3">
+                        <img src="./images/512px-doc-logo.png" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">GELATS</h5>
+                            <p class="card-text"></p>
+                            <a href="#" class="btn btn-primary">Anar als gelats</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         
