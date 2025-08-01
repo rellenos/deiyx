@@ -1,20 +1,68 @@
 [
   {
     "year": 2024,
-    "title": "Viaje 6",
-    "description": "Descripción del viaje 6. Lugares visitados, anécdotas...",
-    "images": ["images/viaje6_1.jpg", "images/viaje6_2.jpg", "images/viaje6_3.jpg"]
-  },
-  {
-    "year": 2024,
-    "title": "Viaje 5",
-    "description": "Descripción del viaje 5...",
+    "title": "Valencia",
+    "description": "Una experiencia increíble visitando la Torre Eiffel y el Louvre.",
     "images": ["images/viaje5_1.jpg", "images/viaje5_2.jpg"]
   },
   {
     "year": 2023,
-    "title": "Viaje 4",
-    "description": "Descripción del viaje 4...",
+    "title": "Toledo",
+    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2023,
+    "title": "Vigo",
+    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2023,
+    "title": "León",
+    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2023,
+    "title": "Zaragoza",
+    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2022,
+    "title": "Madrid",
+    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2022,
+    "title": "Bilbao",
+    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2022,
+    "title": "Vitoria-Gasteiz",
+    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2022,
+    "title": "Madrid",
+    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2021,
+    "title": "Vigo",
+    "description": "Playas, historia y comida deliciosa en las islas griegas.",
+    "images": ["images/viaje4_1.jpg"]
+  },
+  {
+    "year": 2018,
+    "title": "Madrid",
+    "description": "Primera visita a la capital y tambien primera vez que salgo de catalunya, además primera vez que me hago un viaje en coche durante muchas horas.",
     "images": ["images/viaje4_1.jpg"]
   }
 ]

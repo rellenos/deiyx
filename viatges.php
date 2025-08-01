@@ -1,33 +1,3 @@
-<?php 
-session_start(); 
-include 'db.php';
-
-// Obtener los viajes
-$sql = "SELECT * FROM viajes ORDER BY year DESC, id DESC";
-$result = $conn->query($sql);
-
-// Agrupar los viajes por año
-$viajes_por_anio = [];
-while ($row = $result->fetch_assoc()) {
-    $viaje_id = $row['id'];
-    $year = $row['year'];
-
-    // Obtener imágenes
-    $sql_imgs = "SELECT image_url FROM viaje_imagenes WHERE viaje_id = $viaje_id";
-    $res_imgs = $conn->query($sql_imgs);
-
-    $imagenes = [];
-    while ($img = $res_imgs->fetch_assoc()) {
-        $imagenes[] = $img['image_url'];
-    }
-
-    $viajes_por_anio[$year][] = [
-        'title' => $row['title'],
-        'description' => $row['description'],
-        'images' => $imagenes
-    ];
-}
-?>
 <!DOCTYPE html>
 <html lang="es">
 <?php include 'includes/head' ?>
@@ -124,7 +94,6 @@ while ($row = $result->fetch_assoc()) {
     width: 50%;
     left: 50%;
     transform: translateX(-50%);
-    padding: 0 0 20px 0;
     z-index: 2;
   }
 
@@ -133,7 +102,6 @@ while ($row = $result->fetch_assoc()) {
       left: 31px;
     }
 
-    /* Full-width containers */
     .timeline {
       width: 100%;
       padding-left: 70px;
@@ -178,7 +146,6 @@ while ($row = $result->fetch_assoc()) {
     }
 
   }
-  
 </style>
 <body>
     <?php
@@ -186,11 +153,10 @@ while ($row = $result->fetch_assoc()) {
         include 'includes/header';
     ?>
     <main>
-
       <div class="container py-5">
         <div class="main-timeline">
           <div class="card mb-5 z-3">
-            <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viatges"/>
+            <img src="images/mapa.jpg" class="card-img-top" alt="Mapa de viajes"/>
             <div class="card-body">
               <p class="card-text">
                   En la meva curta vida no he viatjat molt, i quasi tots els viatges els he fet dins de Catalunya.
@@ -200,43 +166,67 @@ while ($row = $result->fetch_assoc()) {
               </p>
             </div>
           </div> 
-          <?php
-          $lado = 'left';
-          foreach ($viajes_por_anio as $year => $viajes) {
-              echo "<div class='timeline-year'>{$year}</div>";
-              foreach ($viajes as $viaje) {
-                  echo "<div class='timeline {$lado}'>";
-                  echo "<div class='card'><div class='card-body p-4'>";
-                  echo "<h3 class='card-title mb-3'>" . htmlspecialchars($viaje['title']) . "</h3>";
-                  echo "<p class='card-text mb-4'>" . nl2br(htmlspecialchars($viaje['description'])) . "</p>";
-                  if (!empty($viaje['images'])) {
-                      echo "<div class='row'>";
-                      foreach ($viaje['images'] as $img) {
-                          echo "<div class='col-4 mb-2'>";
-                          echo "<img src='" . htmlspecialchars($img) . "' class='img-fluid rounded shadow-sm' alt='Imagen del viaje'>";
-                          echo "</div>";
-                      }
-                      echo "</div>";
-                  }
-                  echo "</div></div></div>";
-                  $lado = $lado === 'left' ? 'right' : 'left';
-              }
-          }
-          ?>
-          <?php $minYear = min(array_keys($viajes_por_anio)); ?>
-          <div class="timeline-year">&lt;<?= htmlspecialchars($minYear) ?></div>
 
-          <div class="timeline-center">
-            <div class="card">
-              <div class="card-body p-4 text-center">
-                <h3>Fin del recorrido</h3>
-                <p class="mb-0">Aquí acaba el timeline de mis viajes... de momento.</p>
-              </div>
-            </div>
-          </div>
+          <div id="timeline-container"></div>
         </div>
       </div>
     </main>
-</body>
 
+<script>
+fetch('json/viatges.json')
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById('timeline-container');
+    let lado = 'left';
+    let currentYear = null;
+
+    // Ordenar por año descendente
+    data.sort((a, b) => b.year - a.year);
+
+    data.forEach(viaje => {
+      if (viaje.year !== currentYear) {
+        container.insertAdjacentHTML('beforeend', `<div class="timeline-year">${viaje.year}</div>`);
+        currentYear = viaje.year;
+      }
+
+      let imagesHTML = '';
+      if (viaje.images && viaje.images.length > 0) {
+        imagesHTML = '<div class="row">' +
+          viaje.images.map(img => `
+            <div class="col-4 mb-2">
+              <img src="${img}" class="img-fluid rounded shadow-sm" alt="Imagen del viaje">
+            </div>`).join('') +
+          '</div>';
+      }
+
+      container.insertAdjacentHTML('beforeend', `
+        <div class="timeline ${lado}">
+          <div class="card">
+            <div class="card-body p-4">
+              <h3 class="card-title mb-3">${viaje.title}</h3>
+              <p class="card-text mb-4">${viaje.description.replace(/\n/g,'<br>')}</p>
+              ${imagesHTML}
+            </div>
+          </div>
+        </div>
+      `);
+
+      lado = lado === 'left' ? 'right' : 'left';
+    });
+
+    // Bloque final
+    container.insertAdjacentHTML('beforeend', `
+      <div class="timeline-center">
+        <div class="card">
+          <div class="card-body p-4 text-center">
+            <h3>Fin del recorrido</h3>
+            <p class="mb-0">Aquí acaba el timeline de mis viajes... de momento.</p>
+          </div>
+        </div>
+      </div>
+    `);
+  });
+</script>
+
+</body>
 </html>

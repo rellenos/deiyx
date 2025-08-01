@@ -131,8 +131,8 @@
       <button data-target="dibuixos">Dibuixos</button>
       <button data-target="renders">Renders</button>
       <button data-target="seat">SEAT 75</button>
-      <button data-target="seat">Edificis</button>
-      <button data-target="seat">Trens</button>
+      <button data-target="edificis">Edificis</button>
+      <button data-target="trens">Trens</button>
     </div>
 
     <!-- Carrusel -->
@@ -195,6 +195,17 @@
                 <img src="images/dibuixos/snale.jpg"  class="img-fluid" alt="Mapa 1"></a></div>
             <div><a href="images/dibuixos/pachimaru.jpg" class="glightbox" data-gallery="gallery1" data-title=" ">
                 <img src="images/dibuixos/pachimaru.jpg"  class="img-fluid" alt="Mapa 1"></a></div>
+          </div>
+        </section>
+
+        <section class="gallery-section" id="trens">
+          <div class="gallery-grid">
+            <div><a href="images/trens/447.png" class="glightbox" data-gallery="gallery1" data-title="UT447-219M direcció Manresa recollint passatgers a l'estació de Barberà del Vallès">
+                <img src="images/trens/447.png"  class="img-fluid" alt="Mapa 1"></a></div>
+            <div><a href="images/trens/cotxeres.png" class="glightbox" data-gallery="gallery1" data-title="Alguns 470, 447, 448 i 449 estacionats a les cotxeres de Sant Andreu">
+                <img src="images/trens/cotxeres.png"  class="img-fluid" alt="Mapa 1"></a></div>
+            <div><a href="images/trens/tram.png" class="glightbox" data-gallery="gallery1" data-title="Tram de la serie 221 passant davant del Mercat dels Encants de Barcelona">
+                <img src="images/trens/tram.png"  class="img-fluid" alt="Mapa 1"></a></div>
           </div>
         </section>
       </div>
