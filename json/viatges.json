@@ -1,5 +1,11 @@
 [
   {
+    "year": 2025,
+    "title": "Galicia",
+    "description": "Una experiencia increíble visitando la Torre Eiffel y el Louvre.",
+    "images": ["images/viaje5_1.jpg", "images/viaje5_2.jpg"]
+  },
+  {
     "year": 2024,
     "title": "Valencia",
     "description": "Una experiencia increíble visitando la Torre Eiffel y el Louvre.",

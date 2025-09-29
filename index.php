@@ -11,10 +11,11 @@
     <main>
         <div class="row container">
             <div class="col-4">
-                <p>hola, soc dei.</p>
+                <p>hola, soc Dei.</p>
                 <p>treballo dissenyant pàgines web i aplicacions</p>
                 <p>això és un petit repositori on pretenc guardar coses de la meva vida personal i projectes aplicant el que vaig aprenent de la meva vida laboral</p>
-                <!-- <p class="mt-5">hola, soy dei.</p>
+                <p>m'agrada la fotografia i passetjar</p>
+                <!-- <p class="mt-5">hola, soy Dei.</p>
                 <p>trabajo diseñando páginas web y aplicaciones </p>
                 <p>esto es un pequeño repositorio donde pretendo guardar cosas de mi vida personal y proyectos aplicando lo que voy aprendiendo de mi vida laboral</p> -->
             </div>

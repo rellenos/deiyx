@@ -1,6 +1,7 @@
 <footer>
     <div class="socialMedia">
-        <a href="https://twitter.com/" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://twitter.com/deicedcream" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://instagram.com/fotopicturas" target="_blank"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://github.com/rellenos" target="_blank"><i class="fa-brands fa-github"></i></a>
     </div>
     <div class="footerBottom">
@@ -11,10 +12,10 @@
         </div>
         <nav>
             <ul>
-                <li><a id="sobremi" href="index.php">INICI</a></li>
-                <li><a id="ejercicios" href="gallery.php">GALERIA</a></li>
-                <li><a id="ejercicios" href="stuff.php">ARXIU</a></li>
-                <li><a id="contacto" href="about.php">SOBRE MI</a></li>
+                <li><a href="index.php">INICI</a></li>
+                <li><a href="galeria.php">GALERIA</a></li>
+                <li><a href="arxiu.php">ARXIU</a></li>
+                <li><a href="sobremi.php">SOBRE MI</a></li>
             </ul>
         </nav>
     </div>

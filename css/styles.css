@@ -121,7 +121,7 @@ section p {
 main {
     flex-grow: 1;
     flex-direction: column;
-    padding: 8rem 25% 0;
+    padding: 8rem 15% 0;
 }
 
 body {

@@ -62,7 +62,7 @@
         <img src="images/projectes/rulepanel.jpg" class="card-img-top" alt="App 1">
         <div class="card-body">
           <h5 class="card-title">RulePanel</h5>
-          <p class="card-text">Aplicacion movil crear paneles personalizados de la ruleta de la suerte</p>
+          <p class="card-text">Aplicacion movil crear paneles personalizados de la ruleta de la suerte.</p>
           <div class="mb-2">
             <span class="badge" style="background-color: #61DAFB; color: #000;">React</span>
             <span class="badge" style="background-color: #000000; color: #fff;">Next.js</span>
