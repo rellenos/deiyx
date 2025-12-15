@@ -200,6 +200,98 @@ header nav ul {
     padding: 0;
 }
 
+/* Botón hamburguesa */
+.nav-toggle {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #0b1222;
+    border-radius: 10px;
+    background: #020617ab;
+    backdrop-filter: blur(10px);
+    display: none;
+    /* visible solo en móvil */
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    transition: transform .25s, opacity .25s;
+}
+
+.nav-toggle.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Estado base escritorio (como ya lo tienes) */
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: inline-flex;
+        z-index: 1100;
+    }
+
+    header {
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    /* Nav convertido en panel desplegable */
+    header nav {
+        position: fixed;
+        inset: 56px 0 0 0;
+        /* debajo del header */
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        transform: translateY(-100%);
+        transition: transform .25s ease;
+        display: flex;
+        align-items: start;
+        justify-content: start;
+        overflow: auto;
+    }
+
+    header nav.open {
+        transform: translateY(0);
+    }
+
+    header nav ul {
+        display: grid;
+        gap: .5rem;
+        padding: 16px;
+    }
+
+    header nav a {
+        display: block;
+        padding: .8rem 1rem;
+        border-radius: 12px;
+        border: 1px solid #0b1222;
+        background: #020617d1;
+        font-size: 1rem;
+    }
+}
+
+
 /* ----------FOOTER---------- */
 
 footer {

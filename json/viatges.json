@@ -2,67 +2,61 @@
   {
     "year": 2025,
     "title": "Galicia",
-    "description": "Una experiencia increíble visitando la Torre Eiffel y el Louvre.",
+    "description": "Descripción Galicia 2025",
     "images": ["images/viaje5_1.jpg", "images/viaje5_2.jpg"]
   },
   {
     "year": 2024,
     "title": "Valencia",
-    "description": "Una experiencia increíble visitando la Torre Eiffel y el Louvre.",
+    "description": "Descripción Valencia 2024",
     "images": ["images/viaje5_1.jpg", "images/viaje5_2.jpg"]
   },
   {
     "year": 2023,
     "title": "Toledo",
-    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "description": "Descripción Toledo 2023",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2023,
     "title": "Vigo",
-    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "description": "Descripción Vigo 2023",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2023,
     "title": "León",
-    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "description": "Descripción León 2023",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2023,
     "title": "Zaragoza",
-    "description": "Templos, tecnología y cultura en Tokio y Kioto.",
+    "description": "Descripción Zaragoza 2023",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2022,
     "title": "Madrid",
-    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "description": "Descripción Madrid 2022",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2022,
-    "title": "Bilbao",
-    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
-    "images": ["images/viaje4_1.jpg"]
-  },
-  {
-    "year": 2022,
-    "title": "Vitoria-Gasteiz",
-    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "title": "Pais Basc",
+    "description": "Descripción Pais Basc 2022",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2022,
     "title": "Madrid",
-    "description": "Naturaleza salvaje y paisajes únicos en el sur de Argentina.",
+    "description": "Descripción Madrid 2022",
     "images": ["images/viaje4_1.jpg"]
   },
   {
     "year": 2021,
     "title": "Vigo",
-    "description": "Playas, historia y comida deliciosa en las islas griegas.",
+    "description": "Descripción Vigo 2021",
     "images": ["images/viaje4_1.jpg"]
   },
   {
