@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- GLightbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 
   <link
@@ -23,10 +22,8 @@
     integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- MDB UI Kit CSS -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.0/mdb.min.css" rel="stylesheet" />
 
-  <!-- CSS principal -->
   <link rel="stylesheet" href="/css/styles.css">
 
   <style>
@@ -162,13 +159,10 @@
 </head>
 
 <body>
-  <!-- Header -->
   <div id="site-header"></div>
 
   <main>
     <div class="container">
-
-      <!-- Barra de categorías -->
       <div class="gallery-tabs text-center mb-4">
         <button data-target="mapes" class="active">Mapes</button>
         <button data-target="dibuixos">Dibuixos</button>
@@ -178,7 +172,6 @@
         <!-- <button data-target="edificis">Edificis</button> -->
       </div>
 
-      <!-- Carrusel -->
       <div class="gallery-wrapper">
         <div class="gallery-carousel">
           <section class="gallery-section active" id="mapes">
@@ -233,7 +226,7 @@
 
               <div>
                 <a href="/images/mapes/tramvalles.png" class="glightbox" data-gallery="gallery1"
-                  data-title="Plànol fictici sobre un hipotètic &quot;TramVallès&quot; unint, de moment, les ciutats del Vallès Occidental">
+                  data-title='Plànol fictici sobre un hipotètic "TramVallès" unint, de moment, les ciutats del Vallès Occidental'>
                   <img src="/images/mapes/tramvalles.png" class="img-fluid" alt="Mapa 7">
                 </a>
               </div>
@@ -255,11 +248,13 @@
 
           <section class="gallery-section" id="dibuixos">
             <div class="gallery-grid">
-              <div><a href="/images/dibuixos/plcat.png" class="glightbox" data-gallery="gallery2" data-title="Il·lustració de Plaça Catalunya més pensada per als vianants i pacificat">
-                  <img src="/images/dibuixos/plcat.png" class="img-fluid" alt="Dibuix 1"></a></div>
+              <div><a href="/images/dibuixos/plcat.png" class="glightbox" data-gallery="gallery2"
+                  data-title="Il·lustració de Plaça Catalunya més pensada per als vianants i pacificat">
+                  <img src="/images/dibuixos/plcat.png" class="img-fluid" alt="plcat"></a></div>
 
-              <div><a href="/images/dibuixos/seat.png" class="glightbox" data-gallery="gallery2" data-title="Dibuix amb totes les generacions del Seat Ibiza commemorant el seu 35è aniversari">
-                  <img src="/images/dibuixos/seat.png" class="img-fluid" alt="Dibuix 2"></a></div>
+              <div><a href="/images/dibuixos/seat.png" class="glightbox" data-gallery="gallery2"
+                  data-title="Dibuix amb totes les generacions del Seat Ibiza commemorant el seu 35è aniversari">
+                  <img src="/images/dibuixos/seat.png" class="img-fluid" alt="ibiza35"></a></div>
 
               <div style="height: 100%"><a href="/images/dibuixos/catalunyasobrerails.png" class="glightbox"
                   data-gallery="gallery2" data-title=" ">
@@ -383,7 +378,7 @@
                   <img src="/images/trens/s121.jpg" class="img-fluid" alt="Tren 10"></a></div>
 
               <div><a href="/images/trens/peniche.jpg" class="glightbox" data-gallery="gallery3"
-                  data-title="Rèplica restaurada del mític tranvía &quot;Peniche&quot; de Vigo ">
+                  data-title='Rèplica restaurada del mític tranvía "Peniche" de Vigo'>
                   <img src="/images/trens/peniche.jpg" class="img-fluid" alt="Tren 11"></a></div>
 
               <div><a href="/images/trens/112-109.jpg" class="glightbox" data-gallery="gallery3"
@@ -424,7 +419,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <div id="site-footer"></div>
 
   <script src="/js/functions.js"></script>
@@ -482,7 +476,6 @@
     document.addEventListener("DOMContentLoaded", initGalleryTabs);
   </script>
 
-  <!-- GLightbox JS -->
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
   <script>
     GLightbox({
